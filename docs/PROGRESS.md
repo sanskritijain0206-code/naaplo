@@ -48,7 +48,7 @@ Newest entry first. Planned work is kept separate from completed work.
 
 ## Planned, not started
 
-1. Fill in the four remaining documents.
+1. Review all ten documents.
 2. Talk to 1 or 2 sellers.
 3. Collect price lists from two couriers, with the date.
 4. Solve 10 examples by hand.
