@@ -6,23 +6,23 @@ Newest entry first. Planned work is kept separate from completed work.
 
 | Document | Status |
 |---|---|
-| README, REQUIREMENTS, ARCHITECTURE, BEST_PRACTICES, DECISIONS, PROGRESS | First draft written |
-| TECH_STACK, ROADMAP, AI_CONTEXT, AGENTS | Not filled in yet |
+| All ten documents | First draft written, not reviewed yet |
 | App code | Not started |
 
-## 27 December 2026 — Connect GitHub and write the design documents
+## 27 December 2026 — Connect GitHub and write the remaining documents
 - Completed:
   - Connected the project folder to GitHub and sent the first drafts.
-  - Wrote first drafts of the architecture, engineering practices, decision log and this progress log.
+  - Wrote first drafts of the architecture, technology choices, engineering practices, roadmap, decision log, progress log, AI context and agent instructions.
 - Evidence: commit `fdce856` "Add project foundation drafts" has the first version of all ten files. Later drafts are in the Git history.
 - Still untested:
   - No real seller has confirmed the problem yet.
   - The box, cost and profit steps have not been checked with examples solved by hand.
   - Courier divisors, price steps, zones and padding are still assumptions.
+  - The proposed technologies have not been tried.
   - Nobody outside the project has reviewed the documents.
-- Blocker: the frontend, backend and database are not chosen. Sanskriti can resolve this by comparing the options.
-- Next action: Sanskriti fills in [TECH_STACK.md](TECH_STACK.md) with two options each for frontend, backend and database.
-- Related decisions: D04 and D05 are proposed. See [DECISIONS.md](DECISIONS.md).
+- Blocker: D04, D05 and D06 are only proposed. Sanskriti can resolve this by accepting or changing them.
+- Next action: Sanskriti reads all ten documents and checks them for contradictions.
+- Related decisions: D04, D05 and D06. See [DECISIONS.md](DECISIONS.md).
 
 ## 24 December 2026 — Finalise version 1 and start the documents
 - Completed:
