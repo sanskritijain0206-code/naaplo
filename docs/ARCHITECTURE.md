@@ -54,7 +54,7 @@ The calculation stays on the server, separate from the screens, so we can test i
 
 | Entity | Primary key | Foreign keys | Constraints |
 |---|---|---|---|
-| users | user_id | None | Email required and unique. Password stored only as a hash. Role is seller or admin. Pickup pincode has 6 digits |
+| users | user_id | None | Email required and unique. The login service keeps the password, only as a hash. Role is seller or admin. Pickup pincode has 6 digits |
 | boxes | box_id | seller_id → users | Name, inside size, outside size and empty weight required and above 0. Outside size is not smaller than inside size |
 | products | product_id | seller_id → users, type_id → product_types | Name, size and weight required and above 0. Selling price, product cost and packing cost are 0 or more |
 | product_types | type_id | None | Name unique (hard, fragile, soft). Padding thickness and weight are 0 or more |
