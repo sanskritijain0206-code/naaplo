@@ -1,14 +1,70 @@
 # Decision log
 
-Copy this section for each significant decision. Keep previous entries when a decision changes.
+We add a new entry for each important decision. If a decision changes, we keep the old entry, mark it "superseded" and link the new one.
 
-## D01 — [short title]
-- Date and owner: [date, name]
-- Status: [proposed, accepted or superseded]
-- Context: [requirement or constraint]
-- Alternatives: [options considered]
-- Choice and reason: [evidence]
-- Consequences: [benefit and cost]
-- Revisit when: [trigger]
+| ID | Decision | Status |
+|---|---|---|
+| D01 | Typed size first, photo measuring in version 2 | Accepted |
+| D02 | No courier booking in version 1 | Accepted |
+| D03 | Show "not available" instead of a guessed cost | Accepted |
+| D04 | Suggest the smallest box that fits and use the cheapest courier for profit | Proposed |
+| D05 | Start with three delivery zones | Proposed |
 
-CampusFix example: Manual refresh keeps v1 simple but can show stale information. Reconsider if dispatchers need immediate alerts.
+## D01 — Typed size first, photo measuring in version 2
+- Date and owner: 24 December 2026, Sanskriti
+- Status: accepted
+- Context: the box suggestion (FR-006) needs the product's size. Photo measuring (FR-004) is our special feature, but also the hardest part to build.
+- Alternatives:
+  1. Build photo measuring in version 1.
+  2. Let the seller type the size in version 1 and add photos in version 2.
+- Choice and reason: option 2. The box, cost and profit answer works the same way with a typed size, so we can first check if that answer is useful. This is our reasoning. We have not tested photo measuring yet.
+- Consequences: version 1 is smaller and safer to finish. The cost is that sellers must measure with a tape, and our special feature comes later.
+- Revisit when: a small test measures 18 of 20 box-shaped items within 1 cm on each side (NFR-001), or sellers say that measuring by hand stops them from using NaapLo.
+
+## D02 — No courier booking in version 1
+- Date and owner: 24 December 2026, Sanskriti
+- Status: accepted
+- Context: apps such as Shiprocket already help sellers book couriers. NaapLo's job is to help before booking, by choosing the right box.
+- Alternatives:
+  1. Build box suggestion and courier booking together.
+  2. Build only the box, cost and profit result, and let sellers book where they do now.
+- Choice and reason: option 2. Booking would need courier partners, payments and identity checks (FR-023), but it would not show whether our box suggestion is useful.
+- Consequences: version 1 stays focused on one problem. The cost is that the seller must use another app or a courier shop to send the parcel.
+- Revisit when: sellers use the box suggestion regularly and ask to book from NaapLo.
+
+## D03 — Show "not available" instead of a guessed cost
+- Date and owner: 24 December 2026, Sanskriti
+- Status: accepted
+- Context: version 1 uses courier prices that we enter ourselves, so some routes will have no price (FR-009).
+- Alternatives:
+  1. Show a rough guess for routes without a price.
+  2. Show "not available" and no profit for that courier.
+- Choice and reason: option 2. A wrong cost can make a seller lose money on an order, so no answer is safer than a wrong one.
+- Consequences: sellers can trust that every cost comes from a saved price. The cost is that some sellers will get no result for their route.
+- Revisit when: many estimates show "not available", or we can get live prices from a courier.
+
+## D04 — Suggest the smallest box that fits and use the cheapest courier for profit
+- Date and owner: 27 December 2026, Sanskriti
+- Status: proposed
+- Context: more than one box can fit, and couriers have different prices. The seller needs one clear answer (FR-006, FR-010).
+- Alternatives:
+  1. Calculate the cost of every box with every courier and suggest the cheapest pair.
+  2. Suggest the box with the smallest outside volume, then use the cheapest courier for that box.
+- Choice and reason: option 2. It is easier to explain and test. For the same product, a smaller outside size also gives a lower size-based weight.
+- Consequences: the seller gets one simple suggestion with a clear reason. The cost is that a small but heavy box could sometimes cost more than a slightly bigger, lighter one. The cheapest courier may also be slower.
+- Revisit when: any of our 10 examples solved by hand shows that a different box is cheaper, or sellers say they don't choose the cheapest courier.
+
+## D05 — Start with three delivery zones
+- Date and owner: 27 December 2026, Sanskriti
+- Status: proposed
+- Context: delivery cost depends on the distance between two pincodes, and each courier can divide India into zones differently (FR-009).
+- Alternatives:
+  1. Copy each courier's full zone list.
+  2. Use three zones for all couriers: same city, same state and rest of India.
+- Choice and reason: option 2. It needs less data and is enough to test the full journey. We have not compared it with real courier zones yet.
+- Consequences: version 1 is quicker to set up. The cost is that some estimates will be less accurate.
+- Revisit when: we collect real price lists from two couriers and their zones don't match these three.
+
+## Still to decide
+
+The frontend, backend and database are not chosen yet. We will add those decisions after comparing the options in [TECH_STACK.md](TECH_STACK.md).
