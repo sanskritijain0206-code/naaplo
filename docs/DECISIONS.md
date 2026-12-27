@@ -9,6 +9,7 @@ We add a new entry for each important decision. If a decision changes, we keep t
 | D03 | Show "not available" instead of a guessed cost | Accepted |
 | D04 | Suggest the smallest box that fits and use the cheapest courier for profit | Proposed |
 | D05 | Start with three delivery zones | Proposed |
+| D06 | Build one web app with Next.js and PostgreSQL | Proposed |
 
 ## D01 — Typed size first, photo measuring in version 2
 - Date and owner: 24 December 2026, Sanskriti
@@ -65,6 +66,18 @@ We add a new entry for each important decision. If a decision changes, we keep t
 - Consequences: version 1 is quicker to set up. The cost is that some estimates will be less accurate.
 - Revisit when: we collect real price lists from two couriers and their zones don't match these three.
 
-## Still to decide
+## D06 — Build one web app with Next.js and PostgreSQL
+- Date and owner: 27 December 2026, Sanskriti
+- Status: proposed
+- Context: we have a small team, a ₹0 budget (NFR-011) and an idea that real sellers have not confirmed yet. We need something they can try quickly on a phone.
+- Alternatives:
+  1. One web app with Next.js, PostgreSQL and Supabase login.
+  2. A web app with a separate Python server.
+  3. An Android app.
+- Choice and reason: option 1. Sellers can open it from a link, and one app in one language is less work to build and explain. It scored highest in [TECH_STACK.md](TECH_STACK.md), but the scores are our judgement and nothing is tested yet.
+- Consequences: we can get feedback sooner and run a demo for free. The cost is that photo measuring may be harder than in Python, and the free plans don't allow us to run a paid product.
+- Revisit when: the photo test fails in the browser, we find that we know Python much better than JavaScript, or NaapLo starts earning money.
+
+
 
 The frontend, backend and database are not chosen yet. We will add those decisions after comparing the options in [TECH_STACK.md](TECH_STACK.md).
