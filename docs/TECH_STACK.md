@@ -1,6 +1,6 @@
 # Technology choices
 
-These choices are proposed. Nothing is built or tested yet.
+These choices are accepted for version 1, but nothing is built or tested yet.
 
 **How we decided:** NaapLo is a small team with no budget and an idea that is not proven yet. So the best technology is the one that lets us learn from real sellers quickly and cheaply, and does not trap us later. We are not choosing for lakhs of users. Version 1 needs to support only 100 sellers, with 20 using it at once (NFR-010).
 

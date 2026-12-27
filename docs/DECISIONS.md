@@ -7,9 +7,9 @@ We add a new entry for each important decision. If a decision changes, we keep t
 | D01 | Typed size first, photo measuring in version 2 | Accepted |
 | D02 | No courier booking in version 1 | Accepted |
 | D03 | Show "not available" instead of a guessed cost | Accepted |
-| D04 | Suggest the smallest box that fits and use the cheapest courier for profit | Proposed |
-| D05 | Start with three delivery zones | Proposed |
-| D06 | Build one web app with Next.js and PostgreSQL | Proposed |
+| D04 | Suggest the smallest box that fits and use the cheapest courier for profit | Accepted |
+| D05 | Start with three delivery zones | Accepted |
+| D06 | Build one web app with Next.js and PostgreSQL | Accepted |
 
 ## D01 — Typed size first, photo measuring in version 2
 - Date and owner: 24 December 2026, Sanskriti
@@ -46,7 +46,7 @@ We add a new entry for each important decision. If a decision changes, we keep t
 
 ## D04 — Suggest the smallest box that fits and use the cheapest courier for profit
 - Date and owner: 27 December 2026, Sanskriti
-- Status: proposed
+- Status: accepted
 - Context: more than one box can fit, and couriers have different prices. The seller needs one clear answer (FR-006, FR-010).
 - Alternatives:
   1. Calculate the cost of every box with every courier and suggest the cheapest pair.
@@ -57,7 +57,7 @@ We add a new entry for each important decision. If a decision changes, we keep t
 
 ## D05 — Start with three delivery zones
 - Date and owner: 27 December 2026, Sanskriti
-- Status: proposed
+- Status: accepted
 - Context: delivery cost depends on the distance between two pincodes, and each courier can divide India into zones differently (FR-009).
 - Alternatives:
   1. Copy each courier's full zone list.
@@ -68,7 +68,7 @@ We add a new entry for each important decision. If a decision changes, we keep t
 
 ## D06 — Build one web app with Next.js and PostgreSQL
 - Date and owner: 27 December 2026, Sanskriti
-- Status: proposed
+- Status: accepted
 - Context: we have a small team, a ₹0 budget (NFR-011) and an idea that real sellers have not confirmed yet. We need something they can try quickly on a phone.
 - Alternatives:
   1. One web app with Next.js, PostgreSQL and Supabase login.

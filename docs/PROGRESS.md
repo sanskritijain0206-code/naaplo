@@ -20,9 +20,9 @@ Newest entry first. Planned work is kept separate from completed work.
   - Courier divisors, price steps, zones and padding are still assumptions.
   - The proposed technologies have not been tried.
   - Nobody outside the project has reviewed the documents.
-- Blocker: D04, D05 and D06 are only proposed. Sanskriti can resolve this by accepting or changing them.
+- Blocker: real courier prices, size rules and zones are missing. Sanskriti can resolve this by collecting price lists from two couriers.
 - Next action: Sanskriti reads all ten documents and checks them for contradictions.
-- Related decisions: D04, D05 and D06. See [DECISIONS.md](DECISIONS.md).
+- Related decisions: D04, D05 and D06, all accepted. See [DECISIONS.md](DECISIONS.md).
 
 ## 24 December 2026 — Finalise version 1 and start the documents
 - Completed:
