@@ -7,7 +7,15 @@ Newest entry first. Planned work is kept separate from completed work.
 | Document | Status |
 |---|---|
 | All ten documents | Updated for Express, final review by Sanskriti pending |
-| App code | Not started |
+| App code | Empty app with a health check. No features |
+
+## 29 December 2026 — Set up the empty app
+- Completed: an Express server, one start page, a health check, three tests, and lint and format checks.
+- Evidence: `npm test`, `npm run lint` and `npm run format:check` pass, and the page shows "Server is running."
+- Still untested: putting it online, and the database, which is not connected yet.
+- Blocker: real courier prices, size rules and zones. Sanskriti can resolve this by collecting price lists from two couriers.
+- Next action: solve 10 examples by hand, then build the calculation.
+- Related decisions: D07.
 
 ## 29 December 2026 — Choose Express and update the design
 - Completed:
@@ -64,4 +72,4 @@ Newest entry first. Planned work is kept separate from completed work.
 3. Collect price lists from two couriers, with the date.
 4. Solve 10 examples by hand.
 5. Ask a friend to read the documents and explain NaapLo back to us.
-6. Set up the empty app, then build the calculation.
+6. Build the calculation.

@@ -7,7 +7,7 @@ A box is ticked only when the work is really finished. The target for the first 
 - [x] Agree on the user, requirements and version 1 scope.
 - [x] Write the first draft of the data design.
 - [x] Compare technologies and choose the frontend, backend and database.
-- [ ] Set up an empty app that starts and passes a health check.
+- [x] Set up an empty app that starts and passes a health check.
 - [ ] Ask 1 or 2 home sellers about their last parcel.
 - [ ] Collect price lists and size rules from two couriers, with the date.
 - [ ] Solve 10 examples by hand: box, billed weight, cost and profit.

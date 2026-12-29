@@ -1,6 +1,6 @@
 # Engineering practices
 
-No code is written yet. These are the rules we will follow when we start building.
+These are the rules we follow when we build. Only the empty app exists so far.
 
 ## Naming and modules
 
@@ -65,9 +65,9 @@ For each requirement, we test success, invalid input and denied access where rel
 
 ## Verification
 
-There are no lint, test or build commands yet. We will add the real ones here after we have run them.
+Before each commit, run `npm test`, `npm run lint` and `npm run format:check`. All three must pass. There is no build step.
 
-Until then, before each commit we check that:
+If documents changed, also check that:
 
 - all links between the documents open;
 - requirement IDs match [REQUIREMENTS.md](REQUIREMENTS.md);

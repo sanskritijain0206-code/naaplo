@@ -22,4 +22,4 @@ Read [README.md](README.md), [AI_CONTEXT.md](AI_CONTEXT.md), [docs/PROGRESS.md](
 
 ## Project-specific checks
 
-There are no lint, test or build commands yet. Add them here only after they have been run successfully. Until then, follow the document checks in [docs/BEST_PRACTICES.md](docs/BEST_PRACTICES.md#verification).
+Run `npm test`, `npm run lint` and `npm run format:check`. There is no build command. For documents, follow the checks in [docs/BEST_PRACTICES.md](docs/BEST_PRACTICES.md#verification).

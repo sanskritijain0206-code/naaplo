@@ -21,7 +21,20 @@ NaapLo helps small home sellers pack each parcel in the right box, so they don't
 
 ## Project status
 
-- Planning only. No features have been built yet.
+- The empty app starts and passes its health check. No features have been built yet.
 - **Version 1 (planned):** the seller types the product's size and weight, then gets a box suggestion, estimated delivery cost and profit.
 - **Version 2 (planned):** the seller gets the product's size from two photos.
-- Installation and run commands will be added once there is a working app that we have tested.
+
+## Run it on your computer
+
+You need Node.js 22.13 or newer.
+
+| Command | What it does |
+|---|---|
+| `npm install` | Installs the packages (needed once, and after they change) |
+| `npm run dev` | Starts the app at http://localhost:3000 and restarts it when server code changes |
+| `npm test` | Runs the tests |
+| `npm run lint` | Looks for likely mistakes |
+| `npm run format:check` | Checks the layout. `npm run format` fixes it |
+
+To use a different port, run `PORT=4000 npm run dev`.
