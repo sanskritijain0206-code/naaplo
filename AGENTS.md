@@ -10,14 +10,15 @@ Read [README.md](README.md), [AI_CONTEXT.md](AI_CONTEXT.md), [docs/PROGRESS.md](
 
 ## NaapLo rules
 
-- Do not write app code until Sanskriti asks for it. The project is in the planning stage.
+- Build one small part at a time, only when Sanskriti asks for it. Explain the plan first.
+- Sanskriti reviews, commits and pushes. Do not commit or push for them.
 - Build only version 1 requirements. Do not add photo measuring, courier booking, payments or AI features.
 - Never invent courier prices, zones, seller interviews or test results. If a price is missing, show "not available".
 - Keep the box, billed weight, cost and profit calculation separate from screens and the database.
 - Use millimetres, grams and paise as whole numbers, with the unit in the name, such as `weight_g`.
 - Check on the server that a seller can open only their own data.
 - Use the same requirement and decision IDs as the documents, such as FR-006 and D01. Do not renumber them.
-- Explain new code in simple English, so the team can explain it before committing.
+- Explain new code in simple English, so Sanskriti can explain it before committing.
 
 ## Project-specific checks
 

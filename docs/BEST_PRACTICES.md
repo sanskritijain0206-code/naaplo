@@ -10,7 +10,7 @@ No code is written yet. These are the rules we will follow when we start buildin
 
 | Module | Its one job |
 |---|---|
-| Accounts | Register, log in, log out and reset password |
+| Accounts | Register, log in and log out. Password reset comes later |
 | Boxes | Save and list the seller's boxes |
 | Products | Save and list the seller's products |
 | Box suggestion | Find the smallest box that fits |
@@ -25,7 +25,8 @@ No code is written yet. These are the rules we will follow when we start buildin
 - Check every input on the server, even if the screen has already checked it. Example: a box with length 0 is refused.
 - Take the seller's identity from the login session. Check that each box, product or parcel belongs to that seller before showing or changing it.
 - Only an admin can change prices, rules, zones and padding.
-- Store passwords only as hashes.
+- Store passwords only as salted hashes.
+- Send values to SQL as parameters (`$1`, `$2`), never by joining text.
 - Keep passwords, keys and database addresses in a `.env` file that Git ignores. Share only a `.env.example` file with empty values.
 - Never put a real seller's or buyer's details in code, test data, screenshots or commits.
 
@@ -48,7 +49,7 @@ For each requirement, we test success, invalid input and denied access where rel
 | Requirement | Success | Invalid input | Denied access |
 |---|---|---|---|
 | FR-002 Save a box | Box appears in the list | Zero length: error, not saved | Not logged in: refused |
-| FR-006 Suggest a box | Smallest box that fits is shown, even if the product must be turned | Product has no size: asks for it | Seller A uses seller B's product: "not found" |
+| FR-006 Suggest a box | Smallest box that fits is shown, even if the product must be turned | No saved boxes: asks to add one | Seller A uses seller B's product: "not found" |
 | FR-009 Delivery cost | Estimates shown, cheapest first | Pincode with 5 digits: error | Not logged in: refused |
 
 - Solve 10 examples by hand first, then check that the app gives the same answers.

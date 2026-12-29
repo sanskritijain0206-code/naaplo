@@ -6,8 +6,19 @@ Newest entry first. Planned work is kept separate from completed work.
 
 | Document | Status |
 |---|---|
-| All ten documents | First draft written, not reviewed yet |
+| All ten documents | Updated for Express, final review by Sanskriti pending |
 | App code | Not started |
+
+## 29 December 2026 — Choose Express and update the design
+- Completed:
+  - Sanskriti chose Express instead of Next.js.
+  - Rewrote the technology comparison using the developer's real skills, time and budget.
+  - Added the diagram, the job of each part and the risks to the architecture.
+- Evidence: D07 in [DECISIONS.md](DECISIONS.md).
+- Still untested: the hosting choice, and everything listed as untested on 27 December.
+- Blocker: real courier prices, size rules and zones are still missing. Sanskriti can resolve this by collecting price lists from two couriers.
+- Next action: set up an empty app that starts and passes a health check.
+- Related decisions: D06 superseded, D07 accepted, D08 proposed.
 
 ## 27 December 2026 — Connect GitHub and write the remaining documents
 - Completed:
@@ -53,4 +64,4 @@ Newest entry first. Planned work is kept separate from completed work.
 3. Collect price lists from two couriers, with the date.
 4. Solve 10 examples by hand.
 5. Ask a friend to read the documents and explain NaapLo back to us.
-6. Make the final reviewed commit.
+6. Set up the empty app, then build the calculation.

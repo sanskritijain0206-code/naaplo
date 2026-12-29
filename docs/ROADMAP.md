@@ -1,12 +1,13 @@
 # Roadmap
 
-A box is ticked only when the work is really finished. We have not set dates yet.
+A box is ticked only when the work is really finished. The target for the first release is 3 January 2027.
 
 ## Foundation
 
 - [x] Agree on the user, requirements and version 1 scope.
 - [x] Write the first draft of the data design.
 - [x] Compare technologies and choose the frontend, backend and database.
+- [ ] Set up an empty app that starts and passes a health check.
 - [ ] Ask 1 or 2 home sellers about their last parcel.
 - [ ] Collect price lists and size rules from two couriers, with the date.
 - [ ] Solve 10 examples by hand: box, billed weight, cost and profit.
@@ -41,13 +42,14 @@ We build it in this order, so each step can be checked before the next:
 
 ### If time allows
 
-Build these in this order, only after the main journey works:
+These are not promised for 3 January. Build them in this order, only after the main journey works and Sanskriti asks:
 
 1. FR-027: edit and delete boxes and products.
 2. FR-026 and FR-012: save a parcel and view past parcels.
 3. FR-008: choose a different box.
 4. FR-014 and FR-015: admin updates prices and padding.
-5. FR-022: GST reminder.
+5. FR-028: reset a forgotten password.
+6. FR-022: GST reminder.
 
 ## Later versions
 

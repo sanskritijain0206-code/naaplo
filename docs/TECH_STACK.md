@@ -1,98 +1,113 @@
 # Technology choices
 
-These choices are accepted for version 1, but nothing is built or tested yet.
+This document compares the technologies for version 1 and says what we chose. The decisions are recorded as D07 and D08 in [DECISIONS.md](DECISIONS.md).
 
-**How we decided:** NaapLo is a small team with no budget and an idea that is not proven yet. So the best technology is the one that lets us learn from real sellers quickly and cheaply, and does not trap us later. We are not choosing for lakhs of users. Version 1 needs to support only 100 sellers, with 20 using it at once (NFR-010).
+## What the choice must respect
 
-| Layer | Requirement | Options | Choice | Trade-off |
-|---|---|---|---|---|
-| Frontend | Sellers open it on a phone, without help (NFR-005, NFR-008) | Web app (Next.js) vs Android app (Flutter) | Web app | No app store presence, and less control over the camera |
-| Backend | Box, cost and profit rules run on the server. Sellers see only their own data (NFR-006) | Server part of Next.js vs separate Python server (FastAPI) | Server part of Next.js | Python has stronger tools for photo measuring |
-| Database | Sellers, boxes, products and prices are linked, and must be saved together correctly | PostgreSQL vs MongoDB | PostgreSQL | Tables must be planned first, and changes need care |
-| Login | Register, log in and reset password safely (FR-001) | Supabase Auth vs writing our own | Supabase Auth | We depend on another company |
-| Hosting | ₹0 a month for version 1 (NFR-011) | Vercel and Supabase free plans vs renting a server | Free plans | Limits on use, and we must pay once we earn money |
-| Photo measuring | Version 2 only (FR-004) | Build now vs test later | Defer | Our special feature comes later |
-| AI, mobile app, payments, live courier prices | Not needed to prove the idea | Add now vs do without | Do without | Some features have to wait |
+- One developer, with 5 to 6 hours a day, and a first release on 3 January 2027.
+- The developer knows JavaScript, Python, HTML, CSS, Node.js and SQL, and has used React with AI help.
+- The developer must understand and explain all the code.
+- ₹0 a month while building and testing (NFR-011).
+- Small load: 100 sellers, with 20 using it at once (NFR-010).
+- Development continues after the first release, so the box and cost calculation must not depend on any one tool.
 
-The language is JavaScript for both the screens and the server.
+## Summary
 
-## Why this makes sense for a startup
-
-1. **Faster feedback:** a web app opens from a link. We can send it to an Instagram seller, and they can try it without installing anything.
-2. **One app, one language:** one small team can build, fix and explain it. Two separate servers would mean more work before the first seller uses it.
-3. **Money is spent only after proof:** free plans are enough for a demo. We pay when sellers do.
-4. **Our real value stays with us:** the box, billed weight and profit calculation is our own plain code, separate from Next.js and Supabase. If we change tools, we keep it.
-5. **We can leave:** PostgreSQL is offered by many companies, so we can move our data if Supabase becomes costly.
-
-## Scores
-
-Scores are from 1 (poor) to 5 (very good). They are our own judgement, not test results. Total = weight × score, added up, out of 500.
-
-**Frontend and backend**
-
-| What matters | Weight | Web app | Android app | Next.js server | Python server |
-|---|---|---|---|---|---|
-| Speed to a first working version | 30% | 4 | 3 | 5 | 3 |
-| Easy to learn and explain | 25% | 4 | 3 | 4 | 4 |
-| Low cost | 20% | 5 | 3 | 4 | 3 |
-| Ready for photo measuring | 15% | 4 | 5 | 3 | 5 |
-| Easy to change or hire for later | 10% | 4 | 3 | 4 | 4 |
-| **Total** | **100%** | **420** | **330** | **415** | **365** |
-
-**Database**
-
-| What matters | Weight | PostgreSQL | MongoDB |
-|---|---|---|---|
-| Fits linked data and rules | 35% | 5 | 3 |
-| Saves related records together | 25% | 5 | 4 |
-| Low cost | 20% | 4 | 4 |
-| Easy to learn | 20% | 3 | 4 |
-| **Total** | **100%** | **440** | **365** |
-
-**What could change the result:** if we know Python well but not JavaScript, "easy to learn" becomes 2 for Next.js and 5 for Python. The totals become 365 and 390, so Python wins. The team's real skills matter more than what is popular.
-
-## Costs and limits to know
-
-| Stage | What we use | Cost |
+| Layer | Choice | Status |
 |---|---|---|
-| College demo and free seller tests | Vercel Hobby and Supabase Free | ₹0 |
-| When NaapLo starts earning | Vercel Pro and Supabase Pro | From about $45 a month in total |
+| Screens | HTML, CSS and JavaScript, without a framework | Accepted (D07) |
+| Server | Node.js with Express | Accepted (D07) |
+| Database | PostgreSQL | Accepted (D07) |
+| Login | Our own login, with password hashes and sessions in PostgreSQL | Proposed (D08), decide before building FR-001 |
+| Hosting | Vercel for the app and Supabase for PostgreSQL, both on free plans | Proposed, test before relying on it |
+| Tests and checks | Node.js test runner, ESLint and Prettier | Accepted |
 
-- Vercel's free plan is only for personal or non-commercial use, so we cannot run a paid product on it.
-- Supabase's free plan gives a 500 MB database and pauses a project after 1 week without use. We must open the app before a demo. It has no automatic backups, so we must export our data ourselves.
-- Supabase's built-in email sends only to our own team, 2 messages an hour. Password reset for real sellers needs a separate email service.
+## 1. Screens and server
+
+**Requirements:** works on a phone and a laptop (NFR-008), easy for new sellers (NFR-005), rules checked on the server (NFR-006).
+
+| | Express + plain HTML/CSS/JS | Next.js | FastAPI (Python) + plain HTML/CSS/JS |
+|---|---|---|---|
+| Advantages | Every step from screen to server is visible. One language. Few new ideas | Screens and server in one tool. Reusable screen parts | Strong tools for photo measuring later |
+| Disadvantages | More hand-written code for interactive screens | Hides some steps. Needs React and Next.js rules | Two languages |
+| Difficulty for us | Low | High in the time we have | Medium |
+| Hosting and maintenance | One small app. We update Express ourselves | One app, with more frequent framework changes to follow | One small app, plus a Python setup |
+| Limits | Large, complex screens become hard to manage | Harder to explain line by line | Browser code still needs JavaScript |
+
+**Choice:** Express with plain HTML, CSS and JavaScript. It is the simplest option that we can fully explain.
+
+**This would change if** the screens become too complex to manage by hand (then add React), or photo measuring fails in the browser (then add a small Python service only for photos).
+
+## 2. Database
+
+**Requirements:** sellers, boxes, products and prices are linked. A seller sees only their own data (BR-10).
+
+| | PostgreSQL | SQLite | MongoDB |
+|---|---|---|---|
+| Advantages | Links and rules are checked by the database. Uses SQL, which we know | No separate server. Very easy to start | Flexible records |
+| Disadvantages | Tables must be planned first | The data is one file, which many free hosts do not keep | We must check most links ourselves |
+| Difficulty for us | Low to medium | Low | Medium, because it is new to us |
+| Hosting and maintenance | Many companies offer it, so we can move | Needs a host with a permanent disk | Needs a separate hosted service |
+| Limits | Free plans limit size | Weaker when many people save at once | Does not suit linked data as well |
+
+**Choice:** PostgreSQL.
+
+**This would change if** NaapLo became a tool for one seller on one computer. Then SQLite would be enough.
+
+## 3. Login
+
+**Requirements:** register, log in and log out (FR-001). Password reset (FR-028) comes after the first release.
+
+| | Our own login with sessions | Supabase Auth |
+|---|---|---|
+| Advantages | We can explain every step. No email service is needed yet | Ready-made, and includes password reset |
+| Disadvantages | We are responsible for doing it safely | Hides steps. Its built-in email sends only to our own team |
+| Difficulty for us | Medium | Medium |
+| Hosting and maintenance | Stored in our own database | Depends on another company |
+| Limits | We must build password reset ourselves | Real sellers need a separate email service |
+
+**Proposed:** our own login. We never save the password itself, only a salted hash made with Node.js's built-in `scrypt`. The browser gets a random session ID in a cookie that page scripts cannot read.
+
+**This would change if** we need Google login or cannot test our own login properly.
+
+## 4. Hosting
+
+**Requirements:** ₹0 a month (NFR-011), and results within 1 second (NFR-004).
+
+| | Vercel | Render |
+|---|---|---|
+| Advantages | Runs Express without extra setup, and deploys from GitHub | Runs Express as a normal, always-running program |
+| Disadvantages | Runs the app as a function, so nothing can be kept in memory between requests | The free app sleeps after 15 minutes and takes about 1 minute to wake |
+| Difficulty for us | Low | Low |
+| Limits | The free plan is only for personal, non-commercial use | Its free database expires after 30 days |
+
+For the database, Supabase's free plan gives 500 MB. It pauses after 1 week without use and has no automatic backups, so we must open the app before a demo and export our data ourselves.
+
+**Proposed:** Vercel for the app and Supabase only as a PostgreSQL database.
+
+**This would change if** NaapLo starts earning, because we must then pay or move, or if the app does not work well as a function.
+
+## 5. Checks
+
+The Node.js test runner is built in, so it adds no dependency. Jest and Vitest do more, but we don't need more yet. ESLint finds likely mistakes and Prettier keeps the layout the same.
+
+## Not needed now
+
+AI, a mobile app, payments and live courier prices are not needed to prove the idea, so we leave them out.
 
 ## Evidence
 
-**Checked on 27 December 2026**
+**Checked on 27 December 2026:** [Supabase pricing](https://supabase.com/pricing), [Supabase email limits](https://supabase.com/docs/guides/auth/auth-smtp), [Vercel terms](https://vercel.com/legal/terms).
 
-- [Supabase pricing](https://supabase.com/pricing): free plan limits and paid plan price.
-- [Supabase email guide](https://supabase.com/docs/guides/auth/auth-smtp): limits of the built-in email.
-- [Vercel terms](https://vercel.com/legal/terms) and [Vercel pricing](https://vercel.com/pricing): free plan use and paid plan price.
-- [Next.js guide](https://nextjs.org/docs/app/guides/backend-for-frontend): Next.js can handle our API requests, but it says this is "not a full backend replacement". Our version 1 has short, simple requests, so we expect it to be enough.
-- [Stack Overflow survey 2026](https://stackoverflow.blog/2026/10/06/the-results-of-the-2026-developer-survey-are-here/): 62% use JavaScript and 58% use Python. Help and developers should be easy to find for both.
+**Checked on 29 December 2026:** [Express on Vercel](https://vercel.com/docs/frameworks/backend/express), [Render free plan](https://render.com/docs/free).
 
-**Experiments we plan (no results yet)**
+The advantages, disadvantages and difficulty ratings are our own judgement, not test results.
+
+## Experiments we plan (no results yet)
 
 | Experiment | It passes if |
 |---|---|
-| Build only the box and cost calculation in JavaScript | All 10 examples match our hand answers |
-| Make one small journey: log in, save a box, see it on a phone | It works on the free plans, and we can explain every part |
+| Build only the box and cost calculation | All 10 examples match our hand answers |
+| Put the empty app online | The health check opens from a phone |
 | Log in as seller A and try to open seller B's box | It is refused |
 | Send 20 requests at once | 95 of 100 results appear within 1 second (NFR-004) |
-| Before version 2: measure 20 box-shaped items from photos, in the browser | 18 of 20 are within 1 cm on each side (NFR-001) |
-
-**Untested assumptions**
-
-- Sellers will accept a web app instead of an app from the Play Store.
-- We can learn JavaScript and Next.js well enough in the time we have.
-- Photo measuring can work inside the phone's browser.
-
-## When we would reconsider
-
-- **Photo test fails in the browser:** add a small Python service only for photos and keep the rest.
-- **Sellers don't return because it is not an app:** first make the web app installable, then think about an Android app.
-- **The small journey is too hard to build or explain:** compare again with Python.
-- **NaapLo starts earning or reaches a free limit:** move to paid plans or compare other hosts.
-
-The decision is recorded as D06 in [DECISIONS.md](DECISIONS.md).

@@ -9,7 +9,9 @@ We add a new entry for each important decision. If a decision changes, we keep t
 | D03 | Show "not available" instead of a guessed cost | Accepted |
 | D04 | Suggest the smallest box that fits and use the cheapest courier for profit | Accepted |
 | D05 | Start with three delivery zones | Accepted |
-| D06 | Build one web app with Next.js and PostgreSQL | Accepted |
+| D06 | Build one web app with Next.js and PostgreSQL | Superseded by D07 |
+| D07 | Use Express, plain HTML/CSS/JS and PostgreSQL | Accepted |
+| D08 | Build our own login with sessions | Proposed |
 
 ## D01 — Typed size first, photo measuring in version 2
 - Date and owner: 24 December 2026, Sanskriti
@@ -68,16 +70,35 @@ We add a new entry for each important decision. If a decision changes, we keep t
 
 ## D06 — Build one web app with Next.js and PostgreSQL
 - Date and owner: 27 December 2026, Sanskriti
-- Status: accepted
+- Status: superseded by [D07](#d07--use-express-plain-htmlcssjs-and-postgresql)
 - Context: we have a small team, a ₹0 budget (NFR-011) and an idea that real sellers have not confirmed yet. We need something they can try quickly on a phone.
 - Alternatives:
   1. One web app with Next.js, PostgreSQL and Supabase login.
   2. A web app with a separate Python server.
   3. An Android app.
-- Choice and reason: option 1. Sellers can open it from a link, and one app in one language is less work to build and explain. It scored highest in [TECH_STACK.md](TECH_STACK.md), but the scores are our judgement and nothing is tested yet.
+- Choice and reason: option 1. Sellers can open it from a link, and one app in one language is less work to build and explain. It scored highest in our first comparison, but the scores were our judgement and nothing was tested.
 - Consequences: we can get feedback sooner and run a demo for free. The cost is that photo measuring may be harder than in Python, and the free plans don't allow us to run a paid product.
 - Revisit when: the photo test fails in the browser, we find that we know Python much better than JavaScript, or NaapLo starts earning money.
 
+## D07 — Use Express, plain HTML/CSS/JS and PostgreSQL
+- Date and owner: 29 December 2026, Sanskriti
+- Status: accepted, replaces D06
+- Context: D06 was chosen before we looked at the developer's skills and the 3 January date. The developer wants to understand and explain every part.
+- Alternatives:
+  1. Express with plain HTML, CSS and JavaScript.
+  2. Next.js.
+  3. FastAPI in Python with plain HTML, CSS and JavaScript.
+- Choice and reason: option 1. Screens and server are separate, so each step can be seen and explained, and there is less to learn in the time we have. The full comparison is in [TECH_STACK.md](TECH_STACK.md). PostgreSQL stays, for the same reasons as before.
+- Consequences: the code is easier to explain. The cost is more hand-written code for interactive screens.
+- Revisit when: the screens become too complex to manage by hand, or photo measuring needs Python.
 
-
-The frontend, backend and database are not chosen yet. We will add those decisions after comparing the options in [TECH_STACK.md](TECH_STACK.md).
+## D08 — Build our own login with sessions
+- Date and owner: 29 December 2026, Sanskriti to decide
+- Status: proposed
+- Context: sellers must register, log in and log out (FR-001). Password reset (FR-028) comes after the first release.
+- Alternatives:
+  1. Our own login, with password hashes and sessions in PostgreSQL.
+  2. Supabase Auth.
+- Suggested choice and reason: option 1. Every step can be explained, and no email service is needed yet.
+- Consequences: we are responsible for doing it safely and must build password reset ourselves.
+- Decide before: building FR-001.

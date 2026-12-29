@@ -1,6 +1,27 @@
 # Architecture and data
 
-This is a planned design. Nothing is built yet. Technologies are compared in [TECH_STACK.md](TECH_STACK.md), and this design assumes a relational database (tables linked by keys).
+This is the planned design. [PROGRESS.md](PROGRESS.md) says what is really built. Technologies are compared in [TECH_STACK.md](TECH_STACK.md).
+
+## Main parts
+
+```mermaid
+flowchart LR
+  S[Seller's browser<br/>HTML, CSS, JavaScript] -->|request| R[Express routes<br/>login, checks, permission]
+  R --> C[Calculation<br/>box, cost, profit]
+  R --> Q[Database code<br/>SQL queries]
+  Q --> D[(PostgreSQL)]
+  R -->|answer| S
+```
+
+| Part | Its job | It must not |
+|---|---|---|
+| Browser screens | Show forms and results, and keep typed details after an error | Calculate costs or decide who may see data |
+| Express routes | Check login, permission and input, then call the other parts and send the answer | Contain box or cost rules |
+| Calculation | Take plain values and return the box, billed weight, cost and profit | Know about Express, the screens or the database |
+| Database code | Read and save records, always for one seller | Decide what the seller sees |
+| PostgreSQL | Keep the data and refuse broken links or invalid values | Contain passwords in readable form |
+
+The modules inside these parts are listed in [BEST_PRACTICES.md](BEST_PRACTICES.md#naming-and-modules).
 
 ## User journey
 
@@ -54,7 +75,8 @@ The calculation stays on the server, separate from the screens, so we can test i
 
 | Entity | Primary key | Foreign keys | Constraints |
 |---|---|---|---|
-| users | user_id | None | Email required and unique. The login service keeps the password, only as a hash. Role is seller or admin. Pickup pincode has 6 digits |
+| users | user_id | None | Email required and unique. Only a salted hash of the password is saved, never the password. Role is seller or admin. Pickup pincode has 6 digits |
+| sessions | session_id | user_id → users | Holds only a hash of the random session ID given to the browser. End time required. Deleted on logout |
 | boxes | box_id | seller_id → users | Name, inside size, outside size and empty weight required and above 0. Outside size is not smaller than inside size |
 | products | product_id | seller_id → users, type_id → product_types | Name, size and weight required and above 0. Selling price, product cost and packing cost are 0 or more |
 | product_types | type_id | None | Name unique (hard, fragile, soft). Padding thickness and weight are 0 or more |
@@ -68,7 +90,7 @@ Sizes are stored in millimetres, weights in grams and money in paise, all as who
 
 ### Relationships
 
-- One seller has many boxes, products and parcels.
+- One seller has many boxes, products, parcels and login sessions.
 - One product type is used by many products.
 - One courier has many rates.
 - One parcel has many courier estimates.
@@ -83,8 +105,27 @@ When a seller saves a parcel, the parcel and all its courier estimates are saved
 - **A price changes during an estimate:** one estimate reads all its prices together, so old and new prices are not mixed. A new price is added with a new start date.
 - **A box or product is deleted later:** it is hidden from the seller's list, not erased, so past parcels stay the same.
 
+## Risks
+
+| Risk | What we do |
+|---|---|
+| Courier prices or rules are missing or old | Show "not available", and show the price date on every cost |
+| Our own login has a mistake (D08 is still proposed) | Use Node.js's built-in password hashing, and test wrong passwords, expired sessions and seller A opening seller B's data |
+| The free database is paused before a demo | Open the app the day before and check it |
+| The calculation is wrong but looks right | Compare it with 10 examples solved by hand before building screens |
+| Time runs out before 3 January | Cut looks first, never the calculation or the permission checks |
+
+## What we left out to keep it simple
+
+- No separate frontend app or second server.
+- No cache, message queue or background jobs.
+- No admin page in the first release. We load prices and padding ourselves.
+
 ## Still to check
 
 - Real courier divisors, price steps and zones. We assume three zones: same city, same state and rest of India.
-- Padding thickness and weight for each product type.
+- Padding thickness and weight for each product type. The 10 hand-solved examples need these too.
+- Where the list that links each pincode to its city and state will come from.
+- How to stop a box or product being saved twice when the seller tries again (NFR-007).
+- What to show if the bigger box costs less, because the saving would then be below zero.
 - Whether sellers agree that the smallest box that fits is the one they would really use.

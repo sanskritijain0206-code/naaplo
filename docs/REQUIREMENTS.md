@@ -25,7 +25,7 @@ We know of one home seller of chocolate bouquets and hampers who gets about 15 t
 
 Courier companies and buyers do not use version 1.
 
-**How we will test it:** log in as seller A and try to open seller B's records, open the admin page as a seller, and open a private page without logging in. Each one must be refused.
+**How we will test it:** log in as seller A and try to open seller B's records, open the admin page as a seller (once that page exists), and open a private page without logging in. Each one must be refused.
 
 ## Functional requirements
 
