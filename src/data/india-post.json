@@ -1,0 +1,36 @@
+{
+  "name": "India Post Speed Post Parcel",
+  "source": "https://www.indiapost.gov.in/mailproducts/domesticservices/speedpostparceldomestic",
+  "price_date": "2026-08-01",
+  "gst_included": false,
+  "divisor": 5000,
+  "rates": {
+    "same_city": [
+      { "max_weight_g": 500, "price_paise": 2800 },
+      { "max_weight_g": 1000, "price_paise": 4800 },
+      { "max_weight_g": 1500, "price_paise": 6000 },
+      { "max_weight_g": 2000, "price_paise": 8700 },
+      { "max_weight_g": 3000, "price_paise": 11600 },
+      { "max_weight_g": 4000, "price_paise": 14500 },
+      { "max_weight_g": 5000, "price_paise": 17400 }
+    ],
+    "same_state": [
+      { "max_weight_g": 500, "price_paise": 7600 },
+      { "max_weight_g": 1000, "price_paise": 10100 },
+      { "max_weight_g": 1500, "price_paise": 13000 },
+      { "max_weight_g": 2000, "price_paise": 17800 },
+      { "max_weight_g": 3000, "price_paise": 24300 },
+      { "max_weight_g": 4000, "price_paise": 29800 },
+      { "max_weight_g": 5000, "price_paise": 36100 }
+    ],
+    "rest_of_india": [
+      { "max_weight_g": 500, "price_paise": 9000 },
+      { "max_weight_g": 1000, "price_paise": 14300 },
+      { "max_weight_g": 1500, "price_paise": 22800 },
+      { "max_weight_g": 2000, "price_paise": 31900 },
+      { "max_weight_g": 3000, "price_paise": 45000 },
+      { "max_weight_g": 4000, "price_paise": 56000 },
+      { "max_weight_g": 5000, "price_paise": 68600 }
+    ]
+  }
+}

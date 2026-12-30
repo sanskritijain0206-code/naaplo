@@ -2,7 +2,7 @@
 // All sizes are whole millimetres. There is no screen or database code here.
 
 // Stops wrong input early. Text like "90" would otherwise give a wrong answer.
-function checkSize(name, value, smallest) {
+export function checkWholeNumber(name, value, smallest) {
   if (!Number.isInteger(value) || value < smallest) {
     throw new RangeError(`${name} must be a whole number, ${smallest} or more`);
   }
@@ -15,9 +15,9 @@ function bigToSmall(sizes) {
 
 // The inside size a box needs: the product plus padding on both sides.
 export function neededInsideSize(product, padding_mm) {
-  checkSize("padding_mm", padding_mm, 0);
+  checkWholeNumber("padding_mm", padding_mm, 0);
   for (const name of ["length_mm", "width_mm", "height_mm"]) {
-    checkSize(name, product[name], 1);
+    checkWholeNumber(name, product[name], 1);
   }
   return bigToSmall([
     product.length_mm + 2 * padding_mm,
