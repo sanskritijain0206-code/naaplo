@@ -216,8 +216,8 @@ Everything under "Won't have in version 1", and also courier booking, payments, 
 ## Open questions
 
 1. Do real sellers guess the box size, and have they paid extra because of it?
-2. Which two couriers do we start with, and what are their real prices, divisors, price steps and zones?
-3. How much padding does each product type need?
+2. Which second courier do we add after India Post (D10), and what are its real prices and rules?
+3. How much padding does each product type really need? We start with guesses (D09).
 4. Why would a seller come back once they know the right box for a product?
 
 ## Confirmed and suggested

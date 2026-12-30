@@ -12,6 +12,9 @@ We add a new entry for each important decision. If a decision changes, we keep t
 | D06 | Build one web app with Next.js and PostgreSQL | Superseded by D07 |
 | D07 | Use Express, plain HTML/CSS/JS and PostgreSQL | Accepted |
 | D08 | Build our own login with sessions | Proposed |
+| D09 | Start with padding of 10 mm (hard), 30 mm (fragile) and 5 mm (soft) | Accepted |
+| D10 | Start with India Post only | Accepted |
+| D11 | Add 18% GST to the delivery cost | Accepted |
 
 ## D01 — Typed size first, photo measuring in version 2
 - Date and owner: 24 December 2026, Sanskriti
@@ -102,3 +105,36 @@ We add a new entry for each important decision. If a decision changes, we keep t
 - Suggested choice and reason: option 1. Every step can be explained, and no email service is needed yet.
 - Consequences: we are responsible for doing it safely and must build password reset ourselves.
 - Decide before: building FR-001.
+
+## D09 — Starting padding for each product type
+- Date and owner: 30 December 2026, Sanskriti
+- Status: accepted as a starting point
+- Context: the box suggestion (FR-006) needs padding, but we found no real data for it.
+- Alternatives:
+  1. Wait for real numbers from sellers.
+  2. Start with guesses: 10 mm hard, 30 mm fragile and 5 mm soft, on each side.
+- Choice and reason: option 2. Padding is given to the rule as a value, so we can change it later without changing the rule.
+- Consequences: we can build now, but a suggested box may be too tight or too big.
+- Revisit when: a seller tells us how they pack.
+
+## D10 — Start with India Post only
+- Date and owner: 30 December 2026, Sanskriti
+- Status: accepted
+- Context: we planned two couriers, but found official public prices only for India Post.
+- Alternatives:
+  1. Use rough prices for private couriers from other websites.
+  2. Start with India Post and add a second courier later.
+- Choice and reason: option 2. A rough price could give a wrong profit, which goes against D03.
+- Consequences: every price has an official source, but sellers cannot compare couriers yet. India Post's separate "Zone/Metro" price is not used, because its page does not say which routes it covers, so some costs may be too high.
+- Revisit when: we get a real price list from a second courier.
+
+## D11 — Add 18% GST to the delivery cost
+- Date and owner: 30 December 2026, Sanskriti
+- Status: accepted as an assumption
+- Context: India Post's prices do not include GST, and its page does not give the rate.
+- Alternatives:
+  1. Show the price without GST.
+  2. Add 18%, the rate given on other websites.
+- Choice and reason: option 2. Without GST, the profit would look too high.
+- Consequences: the cost is closer to the real bill, but wrong if the rate is different.
+- Revisit when: we check the rate on a real parcel receipt.

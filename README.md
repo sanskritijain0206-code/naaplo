@@ -21,7 +21,17 @@ NaapLo helps small home sellers pack each parcel in the right box, so they don't
 
 ## Project status
 
-- The empty app starts and passes its health check. No features have been built yet.
+- **Working now, with tests:** the rules for the right box, billed weight, delivery cost (India Post, up to 5 kg), profit and saving.
+- **Not built yet:** login, database, screens and hosting. The web page only shows that the server is running.
+- **Assumptions:** the padding sizes and the 18% GST rate. See D09 and D11 in the [decisions](docs/DECISIONS.md).
+
+| File | Its job |
+|---|---|
+| [box.js](src/calculation/box.js) | Finds the smallest box that fits |
+| [weight.js](src/calculation/weight.js) | Finds the billed weight and price |
+| [profit.js](src/calculation/profit.js) | Adds GST, then finds profit and saving |
+| [india-post.json](src/data/india-post.json) | Official prices, with their source and date |
+
 - **Version 1 (planned):** the seller types the product's size and weight, then gets a box suggestion, estimated delivery cost and profit.
 - **Version 2 (planned):** the seller gets the product's size from two photos.
 

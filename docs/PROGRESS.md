@@ -7,7 +7,15 @@ Newest entry first. Planned work is kept separate from completed work.
 | Document | Status |
 |---|---|
 | All ten documents | Updated for Express, final review by Sanskriti pending |
-| App code | Empty app with a health check. No features |
+| App code | Box, cost and profit rules work, with tests. No login, database or screens yet |
+
+## 30 December 2026 — Build the calculation rules
+- Completed: the rules for the right box, billed weight, delivery cost, profit and saving, with real India Post prices.
+- Evidence: commits `861e98c`, `260583b` and `a837291`. All 27 tests pass.
+- Still untested: the padding, the GST rate, and the 10 examples solved by hand.
+- Blocker: no price list from a second courier yet.
+- Next action: join the rules into one answer and check it by hand.
+- Related decisions: D09, D10 and D11.
 
 ## 29 December 2026 — Set up the empty app
 - Completed: an Express server, one start page, a health check, three tests, and lint and format checks.
@@ -69,7 +77,7 @@ Newest entry first. Planned work is kept separate from completed work.
 
 1. Review all ten documents.
 2. Talk to 1 or 2 sellers.
-3. Collect price lists from two couriers, with the date.
+3. Collect a price list from a second courier, with the date.
 4. Solve 10 examples by hand.
 5. Ask a friend to read the documents and explain NaapLo back to us.
-6. Build the calculation.
+6. Join the rules into one answer.

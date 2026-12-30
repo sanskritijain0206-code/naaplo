@@ -1,6 +1,6 @@
 # Engineering practices
 
-These are the rules we follow when we build. Only the empty app exists so far.
+These are the rules we follow when we build. So far we have the empty app and the calculation rules.
 
 ## Naming and modules
 
