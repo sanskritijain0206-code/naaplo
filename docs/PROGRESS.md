@@ -7,7 +7,15 @@ Newest entry first. Planned work is kept separate from completed work.
 | Document | Status |
 |---|---|
 | All ten documents | Updated for Express, final review by Sanskriti pending |
-| App code | Box, cost and profit rules work, with tests. No login, database or screens yet |
+| App code | One function gives the box, cost, profit and saving, with tests. No login, database or screens yet |
+
+## 1 January 2027 — Join the rules into one answer
+- Completed: `src/calculation/estimate.js`, which gives the box, cost, profit and saving together, and warns when the box and padding weight cross a price step (FR-020).
+- Evidence: seven new tests in `test/estimate.test.js`. All 34 tests pass.
+- Still untested: the padding, the GST rate, and the 10 examples solved by hand.
+- Blocker: no price list from a second courier yet.
+- Next action: solve the 10 examples by hand, then build login.
+- Related decisions: D04, D09, D10 and D11.
 
 ## 30 December 2026 — Build the calculation rules
 - Completed: the rules for the right box, billed weight, delivery cost, profit and saving, with real India Post prices.

@@ -30,6 +30,7 @@ NaapLo helps small home sellers pack each parcel in the right box, so they don't
 | [box.js](src/calculation/box.js) | Finds the smallest box that fits |
 | [weight.js](src/calculation/weight.js) | Finds the billed weight and price |
 | [profit.js](src/calculation/profit.js) | Adds GST, then finds profit and saving |
+| [estimate.js](src/calculation/estimate.js) | Joins the three rules into one answer |
 | [india-post.json](src/data/india-post.json) | Official prices, with their source and date |
 
 - **Version 1 (planned):** the seller types the product's size and weight, then gets a box suggestion, estimated delivery cost and profit.
